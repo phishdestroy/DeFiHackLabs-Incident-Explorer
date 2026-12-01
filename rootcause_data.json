@@ -7195,5 +7195,53 @@
     "images": [],
     "Lost": "$193.5K",
     "Contract": ""
+  },
+  "KavaLend": {
+    "type": "Market Exploit",
+    "date": "2026-11-14",
+    "rootCause": "The old BUSD market in Kava Lend was exploited, resulting in approximately 55.2M KAVA tokens being borrowed and drained from the staking escrow. The KAVA and BUSD markets subsequently had ~0 liquidity. While deposits in USDT, USDX, and other markets retain some liquidity, withdrawals are subject to first-come, first-served availability. Axelar transfers out of Kava are paused. Affects 9 delegators.\n\n**Attack Tx:** [https://etherscan.io/tx/0xec7655f90eb12218bc7e0a24337444bba0cccdc69972a47b56864d8761d4460f](https://etherscan.io/tx/0xec7655f90eb12218bc7e0a24337444bba0cccdc69972a47b56864d8761d4460f)\n\n**Source:** [https://twitter.com/DefimonAlerts/status/2122226096749908049](https://twitter.com/DefimonAlerts/status/2122226096749908049)",
+    "images": [],
+    "Lost": "55200000.00 KAVA",
+    "Contract": ""
+  },
+  "Reental": {
+    "type": "Access Control Bypass",
+    "date": "2026-11-18",
+    "rootCause": "Reental's Aave-V3-fork lending pool admin compromised via EIP-7702 delegation attack. Attacker called PoolConfigurator.updateAToken to replace USDT aToken implementation with 68-byte backdoor (0xCC555fa...) exposing unprotected drain(token,to,amount) function [selector abf59fc9]. Function executed token.transfer() with no access control from aToken context. MEV-bot swept ~294,040 USDT and ~160,735 USDC from pool reserves.\n\n**Attack Tx:** [https://polygonscan.com/tx/0xb977d09c1cb4f74c6b33ed0c0a4f5b9536b0c48f86adda65ca072694b2e0642f](https://polygonscan.com/tx/0xb977d09c1cb4f74c6b33ed0c0a4f5b9536b0c48f86adda65ca072694b2e0642f)\n\n**Source:** [https://twitter.com/DefimonAlerts/status/2123036062108836145](https://twitter.com/DefimonAlerts/status/2123036062108836145)",
+    "images": [],
+    "Lost": "$455.0K",
+    "Contract": ""
+  },
+  "XMR1": {
+    "type": "Rug Pull",
+    "date": "2026-11-20",
+    "rootCause": "XMR1 deployer transferred 5.2M XMR1 tokens to a newly funded address which dumped them into the order book for approximately $13.3M USDC. Token price crashed from ~$494 to ~$1 in ~35 minutes. Proceeds were then bridged to Ethereum.\n\n**Source:** [https://twitter.com/realScamSniffer/status/2123655111650197654](https://twitter.com/realScamSniffer/status/2123655111650197654)",
+    "images": [],
+    "Lost": "$13.30M",
+    "Contract": ""
+  },
+  "Chainflip": {
+    "type": "Private Key Compromise",
+    "date": "2026-11-21",
+    "rootCause": "Chainflip Vault swept of entire liquid balance (520.2 ETH, 3.25M USDC, 758K USDT) via Vault.transferBatch with valid Schnorr signature from compromised aggregate/TSS signing key. Attack consistent with compromise of validator network's aggregate signing key. Drained funds routed through laundering cluster to Uniswap then deposited into Tornado Cash.\n\n**Attack Tx:** [https://etherscan.io/tx/0xc928950f79b4e4697af674310d1f3a08c2659adc4d60e719f3af90ab023ff20f](https://etherscan.io/tx/0xc928950f79b4e4697af674310d1f3a08c2659adc4d60e719f3af90ab023ff20f)\n\n**Source:** [https://twitter.com/DefimonAlerts/status/2124043470151004633](https://twitter.com/DefimonAlerts/status/2124043470151004633)",
+    "images": [],
+    "Lost": "$4.86M",
+    "Contract": ""
+  },
+  "Fusionist": {
+    "type": "Private Key Compromise",
+    "date": "2026-11-22",
+    "rootCause": "Bridge's authorized minter EOA (0x3f10…F34E) was compromised and performed unbacked minting of ~60M ACE tokens (~13× 3,461,538 + one 15,000,000) to 14 fresh wallets in a single burst. This 15M-ACE transaction (~$1.29M at $0.0835/ACE) debased wrapped ACE token and drained the bridge peg. RemoteTokenBridge (0x25d3…dc10) code unchanged; mint() still role-gated, indicating private key compromise rather than contract vulnerability.\n\n**Attack Tx:** [https://bscscan.com/tx/0xa2509eb48412184ba4bce5995fd1731ae308c22e6f2bba69daf04c3891d9cb1f](https://bscscan.com/tx/0xa2509eb48412184ba4bce5995fd1731ae308c22e6f2bba69daf04c3891d9cb1f)\n\n**Source:** [https://twitter.com/DefimonAlerts/status/2124693273897746461](https://twitter.com/DefimonAlerts/status/2124693273897746461)",
+    "images": [],
+    "Lost": "$1.29M",
+    "Contract": ""
+  },
+  "EyeOnTheSky": {
+    "type": "Logic Error - Reflection Burn",
+    "date": "2026-11-29",
+    "rootCause": "Token's public `burn()` function mixed unit scales by subtracting raw token amount from both `_rOwned[msg.sender]` (reflection-scaled balance) and `_tTotal` (actual total supply). Attacker burned huge raw amount while spending tiny real balance, slashing `_tTotal` and spiking reflection rate. Crashed PancakeSwap EOS/WBNB pair's reported reserve from ~681,556 EOS to ~1 wei. Called `pair.sync()` to bake in deflated reserve, then swapped negligible EOS for entire WBNB balance.\n\n**Attack Tx:** [https://bscscan.com/tx/0xd5a678978cfece2a1a6d31696d2e92af4be6a0e57e29f12000d138296a8679fd](https://bscscan.com/tx/0xd5a678978cfece2a1a6d31696d2e92af4be6a0e57e29f12000d138296a8679fd)\n\n**Source:** [https://twitter.com/DefimonAlerts/status/2127310960738119698](https://twitter.com/DefimonAlerts/status/2127310960738119698)",
+    "images": [],
+    "Lost": "124.70 BNB",
+    "Contract": ""
   }
 }
