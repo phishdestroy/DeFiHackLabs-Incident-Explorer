@@ -1,8 +1,8 @@
 {
-  "checked_at": "2026-12-11T04:16:06.123061+00:00",
+  "checked_at": "2026-12-13T02:38:43.426918+00:00",
   "upstream": "SunWeb3Sec/DeFiHackLabs-Incident-Explorer",
   "upstream_branch": "main",
-  "upstream_commit": "39afa2f4c9ecf514e9e8e5112442cb36f6039d6c",
+  "upstream_commit": "0a3a5e238db680104622d4010f8c7bf7e2d3b319",
   "version": 1,
   "workflow_policy": "preserve fork workflows; never import upstream workflows"
 }
